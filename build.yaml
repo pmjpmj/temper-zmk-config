@@ -13,7 +13,9 @@
 #
 ---
 include:
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: temper_left
-  - board: nice_nano_v2
+    artifact-name: temper_left
+  - board: nice_nano//zmk
     shield: temper_right
+    artifact-name: temper_right
