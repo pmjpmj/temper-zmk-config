@@ -21,6 +21,29 @@
 #define MOU 8
 #define SYS 9
 
+/*
+ * Physical key positions, as laid out by the matrix transform in
+ * boards/shields/temper/temper.dtsi (4 rows x 10 columns, mirrored halves).
+ * Positions run left-to-right across the whole keyboard:
+ *
+ *               left half             right half
+ *   row 0:   0   1   2   3   4     5   6   7   8   9
+ *   row 1:  10  11  12  13  14    15  16  17  18  19
+ *   row 2:  20  21  22  23  24    25  26  27  28  29
+ *   thumbs:             30  31  32    33  34  35
+ *                       THUMB_L       THUMB_R
+ *
+ * These are deliberately bare token lists (no <> around them) so they can be
+ * spliced straight into a <...> property; wrapping them in <> would expand to
+ * nested lists instead of one flat list. THUMBS is simply THUMB_L and THUMB_R
+ * concatenated, so both hold-taps still react to every thumb key.
+ */
+#define KEYS_L  0  1  2  3  4  10 11 12 13 14 20 21 22 23 24
+#define KEYS_R  5  6  7  8  9 15 16 17 18 19 25 26 27 28 29
+#define THUMB_L 30 31 32
+#define THUMB_R 33 34 35
+#define THUMBS  THUMB_L THUMB_R
+
 &lt {
   flavor = "balanced";
 };
@@ -38,11 +61,11 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            tapping-term-ms = <185>;
-            require-prior-idle-ms = <120>;
-            /* quick-tap-ms = <120>; */
+            tapping-term-ms = <280>;
+            require-prior-idle-ms = <160>;
+            quick-tap-ms = <175>;
             bindings = <&kp>, <&kp>;
-            hold-trigger-key-positions = <5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 30 31 32 33 34 35>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
             hold-trigger-on-release;
         };
 
@@ -50,11 +73,11 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            tapping-term-ms = <185>;
-            require-prior-idle-ms = <120>;
-            /* quick-tap-ms = <120>; */
+            tapping-term-ms = <280>;
+            require-prior-idle-ms = <160>;
+            quick-tap-ms = <175>;
             bindings = <&kp>, <&kp>;
-            hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31 32 33 34 35>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
     };
